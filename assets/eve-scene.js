@@ -4,7 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 (function () {
     'use strict';
 
-    const MODEL_PATH = 'assets/eve_model_v2.glb';
+    const MODEL_PATH = new URL('./eve_model_v2.glb', import.meta.url).href;
     const FPS = 24;
     const IDLE_FRAME = 112;
     const WAVE_START_FRAME = 112;
