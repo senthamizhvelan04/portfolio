@@ -149,81 +149,123 @@ a {
 }
 
 .hero-section {
-  position: relative;
-  min-height: 100svh;
-  overflow: hidden;
-  background: var(--color-paper);
+  background: radial-gradient(ellipse at 78% 52%, #152631 0%, transparent 48%), var(--color-paper);
 }
 
 .hero-content {
-  position: relative;
-  z-index: var(--z-raised);
-  min-height: 100svh;
-  padding: 6.5rem clamp(1rem, 4vw, 3rem) var(--space-xl);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.hero-name {
-  margin: 0;
-  align-self: flex-start;
-  max-width: 100%;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  font-size: clamp(4.5rem, 18vw, 15rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.025em;
-  white-space: nowrap;
-}
-
-.hero-name-solid,
-.hero-name-outline {
-  display: inline-block;
-}
-
-.hero-name-solid {
-  background: none;
-  color: var(--color-ink);
-}
-
-.hero-name-outline {
-  background: none;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: clamp(1px, 0.11vw, 2px) var(--color-ink-2);
-  filter: none;
+  min-height: min(90svh, 54rem);
+  max-width: 100rem;
+  margin-inline: auto;
+  padding: 8.5rem clamp(1rem, 5vw, 5rem) 4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(17rem, 0.8fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 7rem);
 }
 
 .hero-role,
-.hero-statement {
-  position: absolute;
-  inset-block-end: var(--space-xl);
-  z-index: var(--z-raised);
-  margin: 0;
+.hero-pipeline figcaption,
+.hero-pipeline li span {
+  font-family: var(--font-mono);
 }
 
 .hero-role {
-  inset-inline-start: clamp(1rem, 4vw, 3rem);
-  max-width: 24ch;
-  color: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  margin: 0 0 1rem;
+  color: var(--color-accent);
+  font-size: 0.9rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
+.hero-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 11.6vw, 11rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.hero-name-outline {
+  color: transparent;
+  -webkit-text-stroke: clamp(1px, 0.11vw, 2px) var(--color-ink-2);
+}
+
 .hero-statement {
-  inset-inline-end: clamp(1rem, 4vw, 3rem);
-  max-width: 18ch;
+  max-width: 41ch;
+  margin: 1.5rem 0;
+  color: var(--color-ink-2);
+  font-size: clamp(1.125rem, 1.85vw, 1.55rem);
+  line-height: 1.45;
+}
+
+.hero-pipeline {
+  margin: 0;
+  padding: clamp(1rem, 2.6vw, 2.25rem);
+  border: 1px solid #34464e;
+  border-radius: var(--radius-card);
+  background: linear-gradient(145deg, #19242b, #10161a);
+}
+
+.hero-pipeline figcaption,
+.hero-pipeline li {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hero-pipeline figcaption {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--color-ink-2);
+  font-size: 0.875rem;
+}
+
+.pipeline-project {
   color: var(--color-ink);
-  font-size: clamp(1.25rem, 2.8vw, 2.5rem);
-  font-weight: 600;
-  line-height: 1.08;
-  text-align: end;
+  font: 600 1.5rem var(--font-body);
+}
+
+.hero-pipeline ol {
+  margin: 1rem 0;
+  padding: 0.5rem 0;
+  border-block: 1px solid #34464e;
+  list-style: none;
+}
+
+.hero-pipeline li {
+  position: relative;
+  padding: 0.65rem 0;
+}
+
+.hero-pipeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(50% + 0.65rem);
+  bottom: -0.65rem;
+  left: 9px;
+  border-left: 1px solid #3f6675;
+}
+
+.hero-pipeline li svg,
+.hero-pipeline a {
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.hero-pipeline li strong {
+  font-weight: 500;
+}
+
+.hero-pipeline li span {
+  margin-left: auto;
+  color: var(--color-ink-2);
+  font-size: 0.8125rem;
+}
+
+.hero-pipeline a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .hero-portrait-wrap {
@@ -1427,37 +1469,14 @@ a {
   }
 
   .hero-content {
-    padding-block-start: 5.75rem;
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: 7rem 2rem;
   }
 
   .hero-name {
-    font-size: clamp(4rem, 22vw, 8rem);
-  }
-
-  .hero-portrait-wrap {
-    inset-block-start: 57%;
-    width: 100%;
-    height: 80%;
-    opacity: 0.88;
-  }
-
-  .hero-portrait-wrap::after {
-    background:
-      linear-gradient(90deg, var(--color-paper) 0%, transparent 8%, transparent 92%, var(--color-paper) 100%),
-      linear-gradient(180deg, transparent 36%, color-mix(in oklch, var(--color-paper) 25%, transparent) 64%, var(--color-paper) 100%);
-  }
-
-  .hero-role {
-    inset-block-end: 7.5rem;
-  }
-
-  .hero-statement {
-    inset-inline-start: clamp(1rem, 4vw, 3rem);
-    inset-inline-end: auto;
-    inset-block-end: var(--space-lg);
-    max-width: 20ch;
-    text-align: start;
-    font-size: var(--text-lg);
+    font-size: clamp(4rem, 18vw, 8rem);
   }
 
   .intro-rail {
@@ -1825,26 +1844,6 @@ a {
   }
 }
 
-/* ── Hero Keywords ──────────────────────────────────────────────────── */
-.hero-keywords {
-  position: absolute;
-  inset-inline-start: clamp(1rem, 4vw, 3rem);
-  inset-block-end: calc(var(--space-xl) + 2.2rem);
-  z-index: var(--z-raised);
-  margin: 0;
-  color: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-}
-
-@media (max-width: 47.99rem) {
-  .hero-keywords {
-    inset-block-end: calc(7.5rem + 2rem);
-    font-size: 0.65rem;
-  }
-}
-
 /* ── Proof Bar ──────────────────────────────────────────────────────── */
 .proof-bar {
   padding: var(--space-3xl) clamp(1rem, 5vw, 5rem) var(--space-2xl);
@@ -1863,7 +1862,7 @@ a {
 
 .proof-bar-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-block-start: var(--rule-hair) solid var(--color-rule);
   border-inline-start: var(--rule-hair) solid var(--color-rule);
 }
@@ -1947,7 +1946,7 @@ a {
 
 @media (max-width: 560px) {
   .proof-bar-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 }
 
@@ -2189,4 +2188,8 @@ a {
   background: rgba(0, 180, 255, 0.28);
   transform: translateY(-2px);
   color: #fff;
+}
+
+section[id], article[id] {
+  scroll-margin-top: 4.5rem;
 }

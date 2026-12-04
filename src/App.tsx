@@ -1,4 +1,4 @@
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Box, Cloud, FlaskConical, GitBranch, HeartPulse, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Route, Routes, Link } from "react-router-dom";
 
@@ -9,6 +9,7 @@ import ScrollFlow from "@/components/ScrollFlow";
 import ProofBar from "@/components/ProofBar";
 import EngineeringDecisions from "@/components/EngineeringDecisions";
 import About from "@/pages/About";
+import { resumeUrl } from "@/profile";
 
 function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -27,11 +28,11 @@ function HomePage() {
       <header className="site-nav">
         <a className="site-wordmark" href="#home" aria-label="Senthamizhvelan portfolio home">
           <span aria-hidden="true">S</span>
-          <span>SENTHAMIZHVELAN · DEVOPS</span>
+          <span>SENTHAMIZHVELAN M</span>
         </a>
 
-        <a className="nav-primary-link" href="https://github.com/senthamizhvelan04" target="_blank" rel="noopener noreferrer">
-          View projects <ArrowUpRight size={15} aria-hidden="true" />
+        <a className="nav-primary-link" href="#showcase">
+          View projects
         </a>
 
         <button
@@ -60,19 +61,45 @@ function HomePage() {
         <section id="home" className="hero-section" aria-labelledby="hero-title">
 
           <div className="hero-content">
-            <h1 id="hero-title" className="hero-name" aria-label="Thamizh">
-              <span className="hero-name-solid">THA</span>
-              <span className="hero-name-outline">MIZH</span>
-            </h1>
-
-            <p className="hero-role">Cloud & DevOps engineer</p>
-            <p className="hero-statement">Event-driven cloud infrastructure, automated CI/CD pipelines, and containerized deployments on AWS.</p>
-            <p className="hero-keywords">AWS · Docker · Terraform · GitHub Actions · CI/CD · Linux</p>
+            <div className="hero-bio">
+              <p className="hero-role">AWS &amp; DevOps Engineer</p>
+              <h1 id="hero-title" className="hero-name" aria-label="Senthamizhvelan M, also known as Thamizh">
+                <span className="hero-name-solid">THA</span><span className="hero-name-outline">MIZH</span>
+              </h1>
+              <p className="hero-statement">
+                I’m Senthamizhvelan M. I build AWS infrastructure with Terraform and automate how
+                applications are tested, shipped and monitored.
+              </p>
+              <div className="expertise-actions">
+                <a className="button button-primary" href="#showcase">Explore projects</a>
+                <a className="button button-secondary" href={resumeUrl} download>Download résumé</a>
+              </div>
+            </div>
+            <figure className="hero-pipeline">
+              <figcaption>
+                <span className="pipeline-project">TaskFlow</span>
+                <span>Jenkins pipeline</span>
+              </figcaption>
+              <ol>
+                {[
+                  { name: "Check out source", detail: "Git", icon: GitBranch },
+                  { name: "Run automated tests", detail: "Pytest", icon: FlaskConical },
+                  { name: "Build the image", detail: "Docker", icon: Box },
+                  { name: "Smoke-test container", detail: "Health check", icon: HeartPulse },
+                  { name: "Deploy application", detail: "AWS EC2", icon: Cloud },
+                ].map(({ name, detail, icon: Icon }) => (
+                  <li key={name}>
+                    <Icon size={20} aria-hidden="true" /><strong>{name}</strong><span>{detail}</span>
+                  </li>
+                ))}
+              </ol>
+              <a href="https://github.com/senthamizhvelan04/taskflow-devops/blob/main/Jenkinsfile">Read the Jenkinsfile</a>
+            </figure>
           </div>
         </section>
 
         <section className="intro-rail" aria-label="Introduction">
-          <p>AWS infrastructure automation, Docker containerization, and production CI/CD with GitHub Actions.</p>
+          <p>Open to AWS infrastructure and DevOps engineering roles.</p>
           <div className="intro-links">
             <a href="mailto:senthamizhvelanm@gmail.com">Email</a>
             <a href="https://github.com/senthamizhvelan04" target="_blank" rel="noopener noreferrer">

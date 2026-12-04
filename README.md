@@ -1,6 +1,6 @@
 # SENTHAMIZHVELAN M — Portfolio
 
-An atmospheric, typography-led portfolio built to showcase my Cloud & DevOps engineering work.
+My AWS & DevOps engineering portfolio features TaskFlow, an AWS deployment built with Terraform and Jenkins, and ExamPrep, a question paper generator delivered to EC2 with GitHub Actions.
 
 **Live** → [https://senthamizhvelan04.github.io/portfolio/](https://senthamizhvelan04.github.io/portfolio/)
 
@@ -13,15 +13,15 @@ An atmospheric, typography-led portfolio built to showcase my Cloud & DevOps eng
 | Framework | React 19 · Vite 7 · TypeScript |
 | Styling | Custom design system (`tokens.css` + `refined.css`) |
 | Animations | CSS scroll-triggered reveals via `IntersectionObserver` |
-| 3D Card | Pure CSS perspective tilt (no Three.js) |
+| Portfolio guide | Three.js |
 | Routing | React Router v7 |
 | Fonts | Anton (display) · Outfit (body) |
 
 ## Features
 
-- **Marquee hero** — split "THA" (solid) / "MIZH" (outlined) with portrait reveal
+- **Marquee hero** — split "THA" (solid) / "MIZH" (outlined) with TaskFlow’s five-stage Jenkins pipeline
 - **Scroll-driven animations** — viewport-aware entrance effects with staggered timing
-- **Interactive ID card** — CSS 3D tilt card with pointer tracking
+- **Interactive guide** — EVE provides shortcuts to project, engineering and profile sections
 - **Project showcase** — tabbed view with real screenshots and tech breakdowns
 - **Technology workbench** — interactive stack organized by discipline
 - **Contact form** — sends pre-formatted messages via WhatsApp
@@ -69,11 +69,11 @@ The visual language is defined in [`design.md`](design.md) and [`tokens.css`](to
 
 ## Deploy
 
-Deployed on **GitHub Pages** via the `gh-pages` branch.
+Pushing to `main` runs the GitHub Actions build and publishes `dist/` to the `gh-pages` branch.
 
 ```bash
 npm run build
-npx gh-pages -d dist
+npm run preview
 ```
 
 ## License

@@ -21,7 +21,7 @@ export default function ContactSection() {
         <p className="section-kicker">Contact</p>
         <h2 id="contact-title">Let’s build something useful.</h2>
         <p>
-          For AI engineering roles, project collaboration, or a technical conversation, email me
+          For AWS and DevOps roles or project collaborations, email me
           directly or open a WhatsApp message.
         </p>
 
@@ -81,7 +81,7 @@ export default function ContactSection() {
       </form>
 
       <footer className="statement-footer">
-        <p>Build the retrieval well. Make the reasoning visible. Ship the complete system.</p>
+        <p>AWS &amp; DevOps Engineer</p>
         <div>
           <span>Senthamizhvelan M · 2026</span>
           <nav aria-label="Social links">

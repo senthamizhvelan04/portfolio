@@ -1,33 +1,23 @@
 export default function EngineeringDecisions() {
   const decisions = [
     {
-      title: "Why allowlisted remediation?",
-      answer: "CloudGuardian never accepts arbitrary shell commands from the API. Remediation actions are explicitly registered and risk-classified. Sensitive operations like service restarts require human approval before SSM execution.",
-      project: "CloudGuardian"
+      title: "Test the running container",
+      answer: "A passing unit test tells me the code works in isolation. TaskFlow’s Jenkins pipeline also starts the built container and runs a smoke test before deployment.",
+      project: "TaskFlow",
     },
     {
-      title: "Why GitHub OIDC?",
-      answer: "Long-lived AWS access keys in CI/CD pipelines are a security risk. GitHub OIDC generates short-lived credentials scoped to each workflow run, eliminating stored secrets and reducing the blast radius of a compromised pipeline.",
-      project: "CloudGuardian"
+      title: "Keep question generation available",
+      answer: "ExamPrep switches to a second model when a provider hits a rate limit. The requested question type and difficulty still guide the prompt.",
+      project: "ExamPrep",
     },
-    {
-      title: "Why multi-stage Docker builds?",
-      answer: "The build stage compiles the React app with Node.js, but the production image contains only Nginx Alpine and static files. Node.js, npm, and source code are excluded — reducing the image from hundreds of megabytes to 27 MB.",
-      project: "ExamPrep"
-    },
-    {
-      title: "Why dual image tags?",
-      answer: "Every CI/CD build publishes both a latest tag and a commit-SHA tag to GHCR. The latest tag simplifies deployment. The SHA tag provides traceability and enables instant rollback to any previous build without rebuilding.",
-      project: "ExamPrep"
-    }
   ];
 
   return (
-    <section id="decisions" className="decisions-section" aria-labelledby="decisions-title">
+    <section className="decisions-section" aria-labelledby="decisions-title">
       <div className="decisions-header">
         <p className="section-kicker">Engineering thinking</p>
         <h2 id="decisions-title">Why I built it that way.</h2>
-        <p>Real engineering decisions from production systems — each one backed by measurement, constraints, or failure analysis.</p>
+        <p>Two failure cases shaped how I built and tested these projects.</p>
       </div>
 
       <div className="decisions-grid">

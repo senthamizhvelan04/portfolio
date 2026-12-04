@@ -1,21 +1,19 @@
-import { ArrowUpRight } from 'lucide-react';
+import { internship } from "@/profile";
 
 const stats = [
-  { value: '20%', label: 'workflow processing time reduced' },
-  { value: '27MB', label: 'production Docker image size' },
-  { value: '<1min', label: 'automated deployment time' },
-  { value: '10', label: 'incident runbooks built' },
-  { value: 'OIDC', label: 'GitHub to AWS authentication' },
+  { value: "5 stages", label: "TaskFlow’s Jenkins pipeline" },
+  { value: "≈40%", label: "less time on TaskFlow setup and validation with AI coding tools" },
+  { value: "<60 sec", label: "ExamPrep deployment to EC2" },
 ];
 
 export default function ProofBar() {
   return (
     <section className="proof-bar" aria-label="Engineering proof">
       <div className="proof-bar-metrics">
-        <h2 className="proof-bar-headline">Built systems, not just demos.</h2>
+        <h2 className="proof-bar-headline">Project outcomes.</h2>
         <div className="proof-bar-grid">
-          {stats.map((stat, index) => (
-            <div key={index} className="proof-bar-stat">
+          {stats.map((stat) => (
+            <div key={stat.label} className="proof-bar-stat">
               <div className="proof-bar-stat-value">{stat.value}</div>
               <div className="proof-bar-stat-label">{stat.label}</div>
             </div>
@@ -26,14 +24,11 @@ export default function ProofBar() {
       <div className="proof-bar-experience">
         <div className="section-kicker">Professional experience</div>
         <div className="proof-bar-experience-header">
-          <h3 className="proof-bar-experience-role">AI Intern — HEPL</h3>
-          <span className="proof-bar-experience-period">Feb 2026 – Aug 2026</span>
+          <h3 className="proof-bar-experience-role">{internship.role} · HEPL</h3>
+          <span className="proof-bar-experience-period">{internship.period}</span>
         </div>
         <ul className="proof-bar-experience-list">
-          <li>RAG-based knowledge retrieval systems via REST APIs</li>
-          <li>MCP integrations connecting LLMs to internal tools</li>
-          <li>Automated n8n business pipelines (20% time reduction)</li>
-          <li>REST API delivery for internal tools</li>
+          {internship.points.map((point) => <li key={point}>{point}</li>)}
         </ul>
       </div>
     </section>
